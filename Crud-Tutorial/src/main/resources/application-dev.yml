@@ -1,0 +1,40 @@
+# ===================================================================
+# CONFIGURACIÓN ESPECÍFICA PARA DESARROLLO
+# Archivo: src/main/resources/application-dev.yml
+# Este archivo se carga cuando spring.profiles.active=dev
+# ===================================================================
+
+# Configuración de la base de datos para desarrollo
+# Configuración de Desarrollo
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/crud_productos?useSSL=false&serverTimezone=UTC
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password:  # ⚠️ Cambia por TU contraseña
+
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+logging:
+  level:
+    com.ejemplo.crudtutorial: DEBUG
+    org.hibernate.SQL: DEBUG
+
+server:
+  port: 8080                      # SQL formateado
+
+# Logging detallado para desarrollo
+logging:
+  level:
+    com.ejemplo.crudtutorial: DEBUG             # Nivel DEBUG para nuestra app
+    org.hibernate.SQL: DEBUG                    # Ver todas las consultas SQL
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE  # Ver valores de parámetros
+
+# Servidor en puerto estándar de desarrollo
+server:
+  port: 8080

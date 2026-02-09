@@ -1,0 +1,50 @@
+# Información de la aplicación
+spring:
+  application:
+    name: crud-tutorial
+  
+  profiles:
+    active: dev
+  
+  # Configuración de la base de datos MySQL
+  datasource:
+    url: jdbc:mysql://localhost:3306/nombre_tu_bd
+    username: tu_usuario_root
+    password: tu_password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update # Esto creará la tabla 'productos' automáticamente
+    show-sql: true # Para ver las consultas en consola
+  
+  # Configuración de Jackson (serialización JSON)
+  jackson:
+    serialization:
+      INDENT_OUTPUT: true
+    time-zone: America/Bogota
+
+# Configuración del servidor web (Tomcat)
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+# Configuración de logging (registros)
+logging:
+  level:
+    root: INFO
+    com.ejemplo.crudtutorial: DEBUG
+    org.hibernate.SQL: DEBUG
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+# Configuraciones personalizadas
+app:
+  nombre: Sistema de Gestión de Productos
+  version: 1.0.0
+  descripcion: API REST para gestión de productos con Spring Boot
+  contacto:
+    email: soporte@ejemplo.com

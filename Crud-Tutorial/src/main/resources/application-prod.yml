@@ -1,0 +1,35 @@
+# ===================================================================
+# CONFIGURACIÓN ESPECÍFICA PARA PRODUCCIÓN
+# Archivo: src/main/resources/application-prod.yml
+# Este archivo se carga cuando spring.profiles.active=prod
+# ===================================================================
+
+# Configuración de base de datos para producción
+spring:
+  datasource:
+    # En producción usarías una base de datos real como MySQL o PostgreSQL
+    # Las variables de entorno permiten configurar sin exponer credenciales
+    url: ${DATABASE_URL:jdbc:mysql://localhost:3306/produccion}
+    username: ${DB_USERNAME:admin}
+    password: ${DB_PASSWORD}                    # Debe venir de variable de entorno
+  
+  # Consola H2 deshabilitada en producción (seguridad)
+  h2:
+    console:
+      enabled: false
+  
+  # JPA en modo producción
+  jpa:
+    show-sql: false                             # No mostrar SQL en producción
+    hibernate:
+      ddl-auto: validate                        # Solo validar, no modificar esquema
+
+# Logging mínimo en producción
+logging:
+  level:
+    com.ejemplo.crudtutorial: INFO              # Solo INFO y errores
+    org.hibernate.SQL: WARN                     # Solo warnings de SQL
+
+# Servidor en puerto 80 (HTTP estándar) o el que configure el servidor
+server:
+  port: ${PORT:80}
